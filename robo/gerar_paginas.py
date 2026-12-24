@@ -209,9 +209,10 @@ def pagina(o, dias, atualizado):
 
 def main():
     dados = json.loads((RAIZ / "ofertas.json").read_text(encoding="utf-8"))
-    hist = json.loads((RAIZ / "dados" / "historico.json").read_text(encoding="utf-8")).get("listings", {})
+    arq_hist = RAIZ / "dados" / "historico.json"
+    hist = json.loads(arq_hist.read_text(encoding="utf-8")).get("listings", {}) if arq_hist.exists() else {}
     try:
-        atual = datetime.fromisoformat(dados.get("atualizado", ""))
+        atual = datetime.fromisoformat(dados.get("atualizado") or "")
         atualizado = atual.strftime("%d/%m às %Hh%M")
         hoje = atual.date()
     except ValueError:
